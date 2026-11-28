@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Plain-text display only (work plan §0.7): no inline scripts, no images or frames,
+     and the only outside connection allowed is GitHub's raw file server, for text. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Skills Preview</title>
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Skills preview</h1>
+    <p class="sub">Informal set for early code development, not the formal sample. Each text is fetched from GitHub when you open it and is never saved.</p>
+  </div>
+  <div class="tools">
+    <span id="set-box" class="set-box" hidden>
+      <span id="set-label" class="set-label"></span>
+      <button id="new-set" type="button" class="secondary">New set of 10</button>
+    </span>
+    <label class="coder">Coder <input id="coder" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="your name"></label>
+    <button id="save-notes" type="button">Save notes file</button>
+    <button id="load-notes-btn" type="button" class="secondary">Load notes file</button>
+    <input id="load-notes" type="file" accept="application/json,.json" hidden>
+  </div>
+  <p id="flash" class="flash" role="status" aria-live="polite"></p>
+</header>
+
+<div class="layout">
+  <nav id="list" class="nav" aria-label="Skills in this set"></nav>
+
+  <main id="main" class="main">
+    <section id="empty" class="empty">Choose a skill from the list.</section>
+
+    <article id="skill" class="skill" hidden>
+      <header class="skill-head">
+        <p class="group" id="s-group"></p>
+        <h2 id="s-title"></h2>
+        <dl class="meta" id="s-meta"></dl>
+        <p class="links">
+          <a id="s-github" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          <a id="s-raw" target="_blank" rel="noopener noreferrer">Raw text</a>
+        </p>
+        <p class="status" id="s-status" role="status" aria-live="polite"></p>
+      </header>
+
+      <div class="skill-body">
+        <div class="text" id="s-text" aria-label="Skill text"></div>
+        <section class="notes" aria-labelledby="notes-h">
+          <div class="notes-head">
+            <h3 id="notes-h">Notes</h3>
+            <button id="quote" type="button" class="secondary">Quote selection</button>
+          </div>
+          <textarea id="s-notes" spellcheck="true" placeholder="Tentative codes, memos, questions. Select text on the left and press Quote selection to add it with its line numbers."></textarea>
+          <p class="saved" id="s-saved"></p>
+        </section>
+      </div>
+    </article>
+  </main>
+</div>
+
+<footer class="foot">
+  <p id="list-info"></p>
+  <button id="selftest" type="button" class="secondary">Run display self-test</button>
+  <div id="selftest-result" role="status" aria-live="polite"></div>
+</footer>
+
+<script src="skill-pool.js"></script>
+<script src="starter-list.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

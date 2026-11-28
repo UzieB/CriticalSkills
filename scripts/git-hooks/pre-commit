@@ -1,0 +1,7 @@
+#!/bin/sh
+# SkillsCDA pre-commit hook (work plan §0.3): refuse the commit if the project
+# holds a file or folder name that agents load automatically.
+# Git runs this because the repo's core.hooksPath is set to scripts/git-hooks.
+# Don't bypass it with --no-verify.
+root="$(git rev-parse --show-toplevel)" || exit 2
+exec python3 "$root/scripts/check_names.py" --root "$root"
