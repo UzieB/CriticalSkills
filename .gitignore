@@ -1,0 +1,6 @@
+# Mac folder metadata
+.DS_Store
+# Coding notes stay private
+preview/notes/
+# Built by the GitHub Action, not stored in the repo
+preview/skill-pool.js

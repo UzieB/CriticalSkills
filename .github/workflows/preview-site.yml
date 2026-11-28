@@ -1,4 +1,4 @@
-# Move this file to .github/workflows/ in the GitHub repo; GitHub runs it only from there.
+# GitHub runs this file only from .github/workflows/.
 # Publishes the preview page (preview/) on GitHub Pages, with a fresh skill pool.
 # Runs weekly, on every push to main, and by hand (Actions tab > Run workflow).
 # Only the page files are published: preview/notes/ and the rest of the repo are not.

@@ -36,7 +36,7 @@ If there's no `skill-pool.js`, the page shows the starter list as before. `scrip
 
 `.github/workflows/preview-site.yml` publishes the page on GitHub Pages and rebuilds the pool every Monday, on each push to `main`, and when run by hand.
 
-1. Put the project's `preview/`, `scripts/` and `.github/` folders in a GitHub repo. Leave out drafts, data and notes you don't want public. The workflow publishes only the page files, never `preview/notes/`, but everything in a public repo can be seen.
+1. The repo holds only `preview/`, `scripts/`, `.github/` and `.gitignore`. Leave out drafts, data and notes you don't want public. The workflow publishes only the page files, never `preview/notes/`, but everything in a public repo can be seen.
 2. In the repo, go to Settings > Pages and set Source to "GitHub Actions".
 3. Push, or run the workflow from the Actions tab. The site address appears in the workflow run.
 
